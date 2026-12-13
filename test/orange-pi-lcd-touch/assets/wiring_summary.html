@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 36px; background:#ffffff; color:#1a1a1a; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; }
+  h1 { font-size: 24px; margin: 0 0 6px 0; font-weight: 600; }
+  .sub { font-size: 13px; color:#666; margin-bottom: 22px; }
+  h2 { font-size: 17px; margin: 26px 0 10px 0; font-weight: 600; color:#0b4f8a; }
+  table { border-collapse: collapse; width:100%; font-size:12.5px; }
+  th { background:#eef4fa; color:#123; text-align:left; padding:7px 9px; border:1px solid #cfd8e3; font-weight:600; }
+  td { padding:5px 9px; border:1px solid #dde3ea; }
+  tr.used td { background:#fff4e8; }
+  tr.used td.pin { color:#b23a12; font-weight:700; }
+  td.pin { font-family:Consolas,monospace; font-weight:600; width:54px; }
+  td.gpio { font-family:Consolas,monospace; }
+  .two { display:flex; gap:24px; }
+  .two > div { flex:1; }
+  .note { margin-top:18px; font-size:12.5px; background:#f6f8fa; border-left:4px solid #0b4f8a; padding:10px 14px; line-height:1.7; }
+  .warn { color:#b23a12; font-weight:600; }
+</style>
+</head>
+<body>
+<h1>Orange Pi Zero 3W — 引脚标注与接线总表</h1>
+<div class="sub">全志 A733 · 40Pin（树莓派标准编号）· 橙色高亮 = 本次需要连接的引脚</div>
+
+<h2>一、40Pin 引脚标注</h2>
+<div class="two">
+  <div>
+    <table>
+      <tr><th>Pin</th><th>GPIO / 功能</th><th>说明</th></tr>
+      <tr class="used"><td class="pin">1</td><td class="gpio">3.3V</td><td>麦克风 VDD</td></tr>
+      <tr class="used"><td class="pin">3</td><td class="gpio">PB3 / TWI0_SDA</td><td>触摸 SDA</td></tr>
+      <tr class="used"><td class="pin">5</td><td class="gpio">PB2 / TWI0_SCK</td><td>触摸 SCL</td></tr>
+      <tr><td class="pin">7</td><td class="gpio">PB4 / PWM0_0</td><td>未用（可作 I2S MCLK）</td></tr>
+      <tr class="used"><td class="pin">9</td><td class="gpio">GND</td><td>公共地</td></tr>
+      <tr class="used"><td class="pin">11</td><td class="gpio">PB0 / UART2_TX</td><td>触摸 RST</td></tr>
+      <tr class="used"><td class="pin">13</td><td class="gpio">PB1 / UART2_RX</td><td>触摸 INT</td></tr>
+      <tr><td class="pin">15</td><td class="gpio">PE11</td><td>未用</td></tr>
+      <tr class="used"><td class="pin">17</td><td class="gpio">3.3V</td><td>麦克风 VDD（备选）</td></tr>
+      <tr class="used"><td class="pin">19</td><td class="gpio">PE2 / SPI3_MOSI</td><td>屏 MOSI</td></tr>
+      <tr class="used"><td class="pin">21</td><td class="gpio">PE3 / SPI3_MISO</td><td>屏 MISO（可选）</td></tr>
+      <tr class="used"><td class="pin">23</td><td class="gpio">PE1 / SPI3_CLK</td><td>屏 SCK</td></tr>
+      <tr class="used"><td class="pin">25</td><td class="gpio">GND</td><td>公共地</td></tr>
+      <tr><td class="pin">27</td><td class="gpio">PL5</td><td>未用</td></tr>
+      <tr class="used"><td class="pin">29</td><td class="gpio">PE12</td><td>屏 D/C（LCD_RS）</td></tr>
+      <tr class="used"><td class="pin">31</td><td class="gpio">PE13</td><td>屏 RST</td></tr>
+      <tr class="used"><td class="pin">33</td><td class="gpio">PD3 / PWM0_3</td><td>屏 LED 背光</td></tr>
+      <tr class="used"><td class="pin">35</td><td class="gpio">PB6 / I2S0_LRCK</td><td>音频 LRCK（与功放共用）</td></tr>
+      <tr><td class="pin">37</td><td class="gpio">PD4 / PWM0_4</td><td>未用</td></tr>
+      <tr class="used"><td class="pin">39</td><td class="gpio">GND</td><td>公共地</td></tr>
+    </table>
+  </div>
+  <div>
+    <table>
+      <tr><th>Pin</th><th>GPIO / 功能</th><th>说明</th></tr>
+      <tr class="used"><td class="pin">2</td><td class="gpio">5V</td><td>5V 电源轨</td></tr>
+      <tr class="used"><td class="pin">4</td><td class="gpio">5V</td><td>屏 VCC / 功放 VIN</td></tr>
+      <tr class="used"><td class="pin">6</td><td class="gpio">GND</td><td>公共地</td></tr>
+      <tr><td class="pin">8</td><td class="gpio">PB9 / UART0_TX</td><td>未用</td></tr>
+      <tr><td class="pin">10</td><td class="gpio">PB10 / UART0_RX</td><td>未用</td></tr>
+      <tr class="used"><td class="pin">12</td><td class="gpio">PB5 / I2S0_BCLK</td><td>音频 BCLK（与功放共用）</td></tr>
+      <tr class="used"><td class="pin">14</td><td class="gpio">GND</td><td>公共地</td></tr>
+      <tr><td class="pin">16</td><td class="gpio">PL2 / UART7_TX</td><td>未用</td></tr>
+      <tr><td class="pin">18</td><td class="gpio">PL3 / UART7_RX</td><td>未用</td></tr>
+      <tr class="used"><td class="pin">20</td><td class="gpio">GND</td><td>公共地</td></tr>
+      <tr><td class="pin">22</td><td class="gpio">PD0 / UART6_TX</td><td>未用</td></tr>
+      <tr class="used"><td class="pin">24</td><td class="gpio">PE0 / SPI3_CS0</td><td>屏 LCD_CS</td></tr>
+      <tr><td class="pin">26</td><td class="gpio">PE4 / SPI3_CS1</td><td>屏 SD_CS（可选）</td></tr>
+      <tr><td class="pin">28</td><td class="gpio">PL4</td><td>未用</td></tr>
+      <tr class="used"><td class="pin">30</td><td class="gpio">GND</td><td>公共地</td></tr>
+      <tr><td class="pin">32</td><td class="gpio">PD1 / PWM0_1</td><td>未用</td></tr>
+      <tr class="used"><td class="pin">34</td><td class="gpio">GND</td><td>公共地</td></tr>
+      <tr><td class="pin">36</td><td class="gpio">PD2 / PWM0_2</td><td>未用</td></tr>
+      <tr class="used"><td class="pin">38</td><td class="gpio">PB8 / I2S0_DIN</td><td>麦克风 SD（录音）</td></tr>
+      <tr class="used"><td class="pin">40</td><td class="gpio">PB7 / I2S0_DOUT</td><td>功放 DIN（播放）</td></tr>
+    </table>
+  </div>
+</div>
+
+<h2>二、所有需要连接的引脚（按 OPi 引脚号排序）</h2>
+<table>
+  <tr><th>OPi Pin</th><th>GPIO / 功能</th><th>目标模块</th><th>模块引脚</th><th>备注</th></tr>
+  <tr class="used"><td class="pin">1</td><td class="gpio">3.3V</td><td>ICS43434</td><td>VDD</td><td>麦克风严禁接 5V</td></tr>
+  <tr class="used"><td class="pin">2 / 4</td><td class="gpio">5V</td><td>屏 + 功放</td><td>VCC / VIN</td><td>屏 VCC 必须 5V</td></tr>
+  <tr class="used"><td class="pin">3</td><td class="gpio">PB3 / TWI0_SDA</td><td>FT6336U</td><td>CTP_SDA</td><td>触摸 I²C 地址通常 0x38</td></tr>
+  <tr class="used"><td class="pin">5</td><td class="gpio">PB2 / TWI0_SCK</td><td>FT6336U</td><td>CTP_SCL</td><td></td></tr>
+  <tr class="used"><td class="pin">6 / 9 / 14 / 20 / 25 / 30 / 34 / 39</td><td class="gpio">GND</td><td>全部模块</td><td>GND</td><td>必须共地</td></tr>
+  <tr class="used"><td class="pin">11</td><td class="gpio">PB0</td><td>FT6336U</td><td>CTP_RST</td><td>低复位</td></tr>
+  <tr class="used"><td class="pin">12</td><td class="gpio">PB5 / I2S0_BCLK</td><td>麦克风 + 功放</td><td>SCK / BCLK</td><td>两根线并接到此脚</td></tr>
+  <tr class="used"><td class="pin">13</td><td class="gpio">PB1</td><td>FT6336U</td><td>CTP_INT</td><td>触摸中断（低有效）</td></tr>
+  <tr class="used"><td class="pin">19</td><td class="gpio">PE2 / SPI3_MOSI</td><td>ST7796U</td><td>SDI (MOSI)</td><td></td></tr>
+  <tr class="used"><td class="pin">21</td><td class="gpio">PE3 / SPI3_MISO</td><td>ST7796U</td><td>SDO (MISO)</td><td>不用 SD 卡可悬空</td></tr>
+  <tr class="used"><td class="pin">23</td><td class="gpio">PE1 / SPI3_CLK</td><td>ST7796U</td><td>SCK</td><td></td></tr>
+  <tr class="used"><td class="pin">24</td><td class="gpio">PE0 / SPI3_CS0</td><td>ST7796U</td><td>LCD_CS</td><td>低有效</td></tr>
+  <tr class="used"><td class="pin">29</td><td class="gpio">PE12</td><td>ST7796U</td><td>LCD_RS (D/C)</td><td>高=数据，低=命令</td></tr>
+  <tr class="used"><td class="pin">31</td><td class="gpio">PE13</td><td>ST7796U</td><td>LCD_RST</td><td>低复位</td></tr>
+  <tr class="used"><td class="pin">33</td><td class="gpio">PD3 / PWM0_3</td><td>ST7796U</td><td>LED</td><td>背光，可调光</td></tr>
+  <tr class="used"><td class="pin">35</td><td class="gpio">PB6 / I2S0_LRCK</td><td>麦克风 + 功放</td><td>WS / LRC</td><td>两根线并接到此脚</td></tr>
+  <tr class="used"><td class="pin">38</td><td class="gpio">PB8 / I2S0_DIN</td><td>ICS43434</td><td>SD / DOUT</td><td>录音数据进 SoC</td></tr>
+  <tr class="used"><td class="pin">40</td><td class="gpio">PB7 / I2S0_DOUT</td><td>MAX98357</td><td>DIN</td><td>播放数据出 SoC</td></tr>
+</table>
+
+<div class="note">
+<span class="warn">关键提醒：</span>官方引脚图右侧第二行看起来像 GND，但实际 pin4 是 5V（多个实机接线已验证）；接线前用万用表确认。屏 VCC 接 5V，逻辑电平由屏载电平转换兼容 3.3V。麦克风 VDD 只能 3.3V，SEL 接 GND 选左声道。功放 SD 接 3.3V 使能，GAIN 悬空为 9dB，喇叭接 SPK+ / SPK− 两端、不要接地。<br>
+软件：启用 <b>spi3-cs0-cs1-spidev</b>、TWI0、I2S0；I²S 设主机 48kHz / S32_LE / 32bit 槽位，麦克风取左声道。
+</div>
+</body>
+</html>

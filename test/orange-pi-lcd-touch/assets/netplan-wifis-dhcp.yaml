@@ -1,0 +1,11 @@
+network:
+  wifis:
+    wlan0:
+      dhcp4: yes
+      dhcp6: yes
+      access-points:
+        "Solo":
+          password: |-
+            solo@99love
+        "404-5G":
+          password: "08466983"
